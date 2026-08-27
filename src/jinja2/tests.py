@@ -99,7 +99,7 @@ def test_boolean(value: t.Any) -> bool:
 
     .. versionadded:: 2.11
     """
-    return value is True or value is False
+    return bool(value)
 
 
 def test_false(value: t.Any) -> bool:
