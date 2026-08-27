@@ -1,6 +1,9 @@
 {
   "name": "pallets/jinja",
   "image": "mcr.microsoft.com/devcontainers/python:3",
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
   "customizations": {
     "vscode": {
       "settings": {
