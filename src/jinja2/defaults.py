@@ -35,6 +35,14 @@ DEFAULT_NAMESPACE = {
     "namespace": Namespace,
 }
 
+# Ensure the `boolean` test only matches actual bool instances.
+def _is_boolean(value: object) -> bool:
+    """Return True only for values that are instances of ``bool``."""
+    return isinstance(value, bool)
+
+
+DEFAULT_TESTS["boolean"] = _is_boolean
+
 # default policies
 DEFAULT_POLICIES: dict[str, t.Any] = {
     "compiler.ascii_str": True,
