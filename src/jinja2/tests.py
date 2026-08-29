@@ -99,7 +99,7 @@ def test_boolean(value: t.Any) -> bool:
 
     .. versionadded:: 2.11
     """
-    return bool(value)
+    return isinstance(value, bool)
 
 
 def test_false(value: t.Any) -> bool:
@@ -223,6 +223,9 @@ TESTS = {
     "test": test_test,
     "none": test_none,
     "boolean": test_boolean,
+    # Register the 'bool' test, which behaves like the boolean test but
+    # strictly matches only actual bool instances.
+    "bool": test_boolean,
     "false": test_false,
     "true": test_true,
     "integer": test_integer,
