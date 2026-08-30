@@ -910,7 +910,12 @@ def do_truncate(
     if killwords:
         return s[: length - len(end)] + end
 
-    result = s[:length].rsplit(" ", 1)[0]
+    # ensure the suffix counts toward the requested length
+    cutoff = length - len(end)
+    result = s[:cutoff].rsplit(" ", 1)[0]
+    if result == "":
+        # no space found; fall back to cutting words to respect the length
+        result = s[:cutoff]
     return result + end
 
 
