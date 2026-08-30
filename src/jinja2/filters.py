@@ -910,7 +910,7 @@ def do_truncate(
     if killwords:
         return s[: length - len(end)] + end
 
-    result = s[:length].rsplit(" ", 1)[0]
+    result = s[: length - len(end)].rsplit(" ", 1)[0]
     return result + end
 
 
